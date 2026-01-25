@@ -23,7 +23,7 @@ template <typename T> class Array
             delete[] this->arry;
             this->len = arr.len;
             this->arry = new T[len]();
-            for (unsigned int i = 0; i < len; i++){
+            for (size_t i = 0; i < static_cast<size_t>(len); i++){
                 this->arry[i] = arr.arry[i];
             }
             return *this;
@@ -31,8 +31,8 @@ template <typename T> class Array
         ~Array(){
             delete[] arry;
         }
-        T& operator[](unsigned int index){
-            if (index >= len)
+        T& operator[](long index){
+            if (index >= static_cast<long>(len) || index < 0)
                 throw std::out_of_range("index is out of range");
             return this->arry[index];
         }
