@@ -10,18 +10,20 @@ template <typename T> class Array
         unsigned int len;
 
     public:
-        Array():len(0),arry(0){}
-        Array(unsigned int n):len(n){
+        Array():arry(NULL),len(0){}
+        Array(unsigned int n):arry(NULL),len(n){
             arry = new T[n]();
         }
-        Array(const Array& arr):len(0),arry(0){
+        Array(const Array& arr):arry(NULL),len(0){
             *this = arr;
         }
         Array& operator=(const Array& arr){
+            if (this == &arr)
+                return *this;
             delete[] this->arry;
             this->len = arr.len;
             this->arry = new T[len]();
-            for (size_t i = 0; i < len; i++){
+            for (unsigned int i = 0; i < len; i++){
                 this->arry[i] = arr.arry[i];
             }
             return *this;
