@@ -5,9 +5,7 @@
 #include <string>
 
 template <typename T,typename Func>
-
-
-void iter(T* arr, size_t len,Func func)
+void iter(T* arr,const size_t len, Func func)
 {
     if (!arr)
         return;
@@ -17,6 +15,11 @@ void iter(T* arr, size_t len,Func func)
     }
 }
 
+template <typename T>
+void print(const T& i)
+{
+    std::cout << i << " ";
+}
 
 
 #endif

@@ -7,10 +7,10 @@ int main()
     Array<int> a(3);
 
     try{
-        std::cout << "array a values : \n";
+        std::cout << "array obj named \"a\" values after increment: \n";
         for (int i = 0; i < 10; i++)
         {
-            a[i] = i;
+            a[i] = i + 1;
             std::cout << a[i] << '\n';
         }
     }
@@ -41,7 +41,7 @@ int main()
         std::cout << "obj named \"s1\" error : " << e.what() << std::endl;
     }
     try{
-        std::cout << "array of s1 :" << std::endl;
+        std::cout << "array of s1 characters :" << std::endl;
         unsigned int len = s1.size();
         for (size_t i = 0;i < len;i++)
             std::cout << s1[i];
